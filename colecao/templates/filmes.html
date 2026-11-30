@@ -3,10 +3,38 @@
 <div class="cabecalho-colecao">
     <div>
         <p class="chamada">Sua coleção</p>
-        <h1>Meus Filmes <span class="contador">{{ filmes|length }} títulos</span></h1>
+        <h1>Meus Filmes <span class="contador">{{ total_filmes }} títulos</span></h1>
     </div>
     <a class="botao" href="/filmes/novo/">+ Novo filme</a>
 </div>
+
+<form class="busca-filmes" action="/filmes/" method="get" role="search">
+    <label class="sr-only" for="busca-filme">Buscar filme por título ou diretor</label>
+    <input
+        id="busca-filme"
+        type="search"
+        name="q"
+        value="{{ termo_busca }}"
+        placeholder="Buscar por título ou diretor"
+    >
+    <label class="sr-only" for="filtro-status">Filtrar por status</label>
+    <select id="filtro-status" name="status">
+        <option value="todos" {% if status_filme == "todos" %}selected{% endif %}>Todos os filmes</option>
+        <option value="assistidos" {% if status_filme == "assistidos" %}selected{% endif %}>Assistidos</option>
+        <option value="nao_assistidos" {% if status_filme == "nao_assistidos" %}selected{% endif %}>Não assistidos</option>
+    </select>
+    <label class="sr-only" for="filtro-genero">Filtrar por categoria</label>
+    <select id="filtro-genero" name="genero">
+        <option value="">Todas as categorias</option>
+        {% for genero in generos %}
+            <option value="{{ genero.id }}" {% if genero.id == genero_selecionado_id %}selected{% endif %}>{{ genero.nome }}</option>
+        {% endfor %}
+    </select>
+    <button class="botao" type="submit">Buscar</button>
+    {% if termo_busca or status_filme != "todos" or genero_selecionado_id %}
+        <a class="botao botao-cinza" href="/filmes/">Limpar</a>
+    {% endif %}
+</form>
 
 <div class="grade">
     {% for item in filmes %}
@@ -31,10 +59,33 @@
     </div>
     {% empty %}
     <div class="vazio">
-        <h2>Nenhum filme cadastrado ainda</h2>
-        <p>Adicione um filme para começar sua coleção.</p>
-        <a class="botao" href="/filmes/novo/">+ Novo filme</a>
+        {% if termo_busca or status_filme != "todos" or genero_selecionado_id %}
+            <h2>Nenhum filme encontrado</h2>
+            <p>Não encontramos filmes com esses critérios.</p>
+        {% else %}
+            <h2>Nenhum filme cadastrado ainda</h2>
+            <p>Adicione um filme para começar sua coleção.</p>
+            <a class="botao" href="/filmes/novo/">+ Novo filme</a>
+        {% endif %}
     </div>
     {% endfor %}
 </div>
+
+{% if page_obj.has_other_pages %}
+<nav class="paginacao" aria-label="Paginação dos filmes">
+    {% if page_obj.has_previous %}
+        <a
+            class="botao botao-cinza"
+            href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+        >← Anterior</a>
+    {% endif %}
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a
+            class="botao"
+            href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+        >Próxima →</a>
+    {% endif %}
+</nav>
+{% endif %}
 {% endblock %}

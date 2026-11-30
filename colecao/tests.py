@@ -36,3 +36,120 @@ class FilmeFotoTests(TestCase):
         filme = Filme.objects.get(titulo="Filme com foto")
         self.assertTrue(filme.foto)
         self.assertTrue(filme.foto.name.startswith("filmes/capa"))
+
+
+class BuscaFilmesTests(TestCase):
+    def setUp(self):
+        self.drama = Genero.objects.create(nome="Drama")
+        self.ficcao = Genero.objects.create(nome="Ficção Científica")
+        Filme.objects.create(
+            titulo="Noite de Verão",
+            diretor="Ana Costa",
+            ano=2024,
+            assistido=True,
+            genero=self.drama,
+        )
+        Filme.objects.create(
+            titulo="Além do Azul",
+            diretor="Bruno Lima",
+            ano=2023,
+            genero=self.ficcao,
+        )
+
+    def test_busca_por_titulo_sem_diferenciar_maiusculas(self):
+        response = self.client.get("/filmes/", {"q": "NOITE"})
+
+        self.assertContains(response, "Noite de Verão")
+        self.assertNotContains(response, "Além do Azul")
+
+    def test_busca_por_diretor(self):
+        response = self.client.get("/filmes/", {"q": "Bruno"})
+
+        self.assertContains(response, "Além do Azul")
+        self.assertNotContains(response, "Noite de Verão")
+
+    def test_busca_sem_resultado_preserva_termo_e_exibe_mensagem(self):
+        response = self.client.get("/filmes/", {"q": "Inexistente"})
+
+        self.assertContains(response, "Nenhum filme encontrado")
+        self.assertContains(response, 'value="Inexistente"')
+
+    def test_filtra_filmes_assistidos(self):
+        response = self.client.get("/filmes/", {"status": "assistidos"})
+
+        self.assertContains(response, "Noite de Verão")
+        self.assertNotContains(response, "Além do Azul")
+
+    def test_filtra_filmes_nao_assistidos(self):
+        response = self.client.get("/filmes/", {"status": "nao_assistidos"})
+
+        self.assertContains(response, "Além do Azul")
+        self.assertNotContains(response, "Noite de Verão")
+
+    def test_filtra_por_categoria(self):
+        response = self.client.get("/filmes/", {"genero": self.ficcao.id})
+
+        self.assertContains(response, "Além do Azul")
+        self.assertNotContains(response, "Noite de Verão")
+        self.assertContains(response, f'value="{self.ficcao.id}" selected')
+
+    def test_combina_busca_e_filtro_de_status(self):
+        response = self.client.get(
+            "/filmes/", {"q": "NOITE", "status": "nao_assistidos"}
+        )
+
+        self.assertContains(response, "Nenhum filme encontrado")
+        self.assertContains(response, 'value="NOITE"')
+
+    def test_combina_busca_status_e_categoria(self):
+        response = self.client.get(
+            "/filmes/",
+            {
+                "q": "AZUL",
+                "status": "nao_assistidos",
+                "genero": self.ficcao.id,
+            },
+        )
+
+        self.assertContains(response, "Além do Azul")
+        self.assertNotContains(response, "Noite de Verão")
+        self.assertContains(response, f'value="{self.ficcao.id}" selected')
+
+    def test_paginacao_tem_dez_filmes_e_preserva_busca_e_filtro(self):
+        for numero in range(1, 12):
+            Filme.objects.create(
+                titulo=f"Cinema {numero}",
+                diretor="Diretor",
+                ano=2024,
+                genero=self.ficcao,
+            )
+
+        response = self.client.get(
+            "/filmes/",
+            {
+                "q": "Cinema",
+                "status": "nao_assistidos",
+                "genero": self.ficcao.id,
+            },
+        )
+
+        self.assertEqual(len(response.context["filmes"]), 10)
+        self.assertContains(response, "Próxima")
+        self.assertContains(
+            response,
+            f"q=Cinema&amp;status=nao_assistidos&amp;genero={self.ficcao.id}&amp;page=2",
+        )
+
+        segunda_pagina = self.client.get(
+            "/filmes/",
+            {
+                "q": "Cinema",
+                "status": "nao_assistidos",
+                "genero": self.ficcao.id,
+                "page": 2,
+            },
+        )
+
+        self.assertEqual(len(segunda_pagina.context["filmes"]), 1)
+        self.assertContains(segunda_pagina, "Anterior")
+        self.assertNotContains(segunda_pagina, "Próxima")
