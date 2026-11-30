@@ -76,8 +76,15 @@
     {% if page_obj.has_previous %}
         <a
             class="botao botao-cinza"
+            href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page=1"
+        >« Primeira</a>
+        <a
+            class="botao botao-cinza"
             href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
         >← Anterior</a>
+    {% else %}
+        <span class="botao botao-cinza botao-desabilitado" aria-disabled="true">« Primeira</span>
+        <span class="botao botao-cinza botao-desabilitado" aria-disabled="true">← Anterior</span>
     {% endif %}
     <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
     {% if page_obj.has_next %}
@@ -85,6 +92,13 @@
             class="botao"
             href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page={{ page_obj.next_page_number }}"
         >Próxima →</a>
+        <a
+            class="botao"
+            href="?{{ query_string }}{% if query_string %}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}"
+        >Última »</a>
+    {% else %}
+        <span class="botao botao-desabilitado" aria-disabled="true">Próxima →</span>
+        <span class="botao botao-desabilitado" aria-disabled="true">Última »</span>
     {% endif %}
 </nav>
 {% endif %}

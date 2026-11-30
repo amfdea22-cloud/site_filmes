@@ -135,6 +135,8 @@ class BuscaFilmesTests(TestCase):
 
         self.assertEqual(len(response.context["filmes"]), 10)
         self.assertContains(response, "Próxima")
+        self.assertContains(response, "Última")
+        self.assertContains(response, 'aria-disabled="true">« Primeira</span>')
         self.assertContains(
             response,
             f"q=Cinema&amp;status=nao_assistidos&amp;genero={self.ficcao.id}&amp;page=2",
@@ -151,5 +153,17 @@ class BuscaFilmesTests(TestCase):
         )
 
         self.assertEqual(len(segunda_pagina.context["filmes"]), 1)
+        self.assertContains(segunda_pagina, "« Primeira")
+        self.assertContains(
+            segunda_pagina,
+            f"q=Cinema&amp;status=nao_assistidos&amp;genero={self.ficcao.id}&amp;page=1",
+        )
         self.assertContains(segunda_pagina, "Anterior")
-        self.assertNotContains(segunda_pagina, "Próxima")
+        self.assertContains(
+            segunda_pagina,
+            'aria-disabled="true">Próxima →</span>',
+        )
+        self.assertContains(
+            segunda_pagina,
+            'aria-disabled="true">Última »</span>',
+        )
