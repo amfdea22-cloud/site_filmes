@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 from paginas import views as paginas_views
 from colecao import views as colecao_views
 
@@ -28,3 +30,6 @@ urlpatterns = [
     path("filmes/<int:id>/editar/", colecao_views.editar_filme),
     path("filmes/<int:id>/excluir/", colecao_views.excluir_filme),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

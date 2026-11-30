@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Ilustração de montanhas e um portal luminoso">
+  <rect width="400" height="600" fill="#303359"/>
+  <circle cx="246" cy="209" r="73" fill="#e9c976"/>
+  <path d="m0 382 100-155 80 119 95-156 125 194v216H0z" fill="#414675"/>
+  <path d="m0 443 109-126 90 114 87-105 114 132v182H0z" fill="#282d50"/>
+  <path d="M0 512c70-21 124-19 191 6 69 25 135 22 209-6v88H0z" fill="#1b203b"/>
+  <path d="M215 425c0-48 24-81 57-81s57 33 57 81v143H215z" fill="#c77d5d"/>
+  <path d="M229 425c0-37 18-63 43-63s43 26 43 63v143h-86z" fill="#f0c978"/>
+  <path d="M242 426c0-26 13-45 30-45s30 19 30 45v142h-60z" fill="#6b5270"/>
+  <path d="M0 552c74-13 142-10 207 8 74 21 133 18 193-4v44H0z" fill="#12182d"/>
+  <g fill="#d7d9ec">
+    <circle cx="63" cy="88" r="3"/><circle cx="132" cy="155" r="2"/><circle cx="349" cy="93" r="3"/>
+    <circle cx="211" cy="75" r="2"/><circle cx="34" cy="207" r="2"/>
+  </g>
+</svg>

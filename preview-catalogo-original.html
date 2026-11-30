@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prévia — Catálogo de Filmes</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #101010;
+            color: #f5f5f5;
+            --red: #e50914;
+            --muted: #aaa;
+            --panel: #1d1d1d;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: #101010;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            align-items: center;
+            background: #0c0c0cf2;
+            display: flex;
+            gap: 34px;
+            min-height: 70px;
+            padding: 14px max(5vw, 22px);
+        }
+
+        .brand {
+            color: var(--red);
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+        }
+
+        nav { display: flex; flex-wrap: wrap; gap: 20px; }
+        nav button {
+            background: none;
+            border: 0;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 6px 0;
+        }
+        nav button:hover, nav button.active { color: white; }
+
+        main { margin: auto; max-width: 1280px; min-height: calc(100vh - 130px); padding: 42px 5vw 64px; }
+        h1 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 12px; }
+        h2 { font-size: 22px; margin: 0 0 16px; }
+        p { line-height: 1.55; }
+        .muted { color: var(--muted); }
+        .kicker { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .hero {
+            background: #242424;
+            border-radius: 8px;
+            min-height: 295px;
+            padding: clamp(26px, 5vw, 56px);
+        }
+        .hero-copy { max-width: 570px; }
+        .hero .lead { color: #ddd; font-size: 17px; max-width: 520px; }
+
+        .button {
+            background: #333;
+            border: 0;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 5px 8px 5px 0;
+            padding: 11px 16px;
+            text-decoration: none;
+        }
+        .button:hover { filter: brightness(1.15); }
+        .primary { background: var(--red); }
+        .quiet { background: #373737; }
+        .danger { background: #86151b; }
+        .outline { background: transparent; border: 1px solid #666; }
+
+        .section-head { align-items: baseline; display: flex; gap: 12px; margin: 34px 0 16px; }
+        .section-head h2 { margin: 0; }
+        .section-head span { color: var(--muted); font-size: 13px; }
+        .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+        .card {
+            background: var(--panel);
+            border: 1px solid #292929;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform .18s ease, border-color .18s ease;
+        }
+        .card:hover { border-color: #555; transform: translateY(-3px); }
+        .poster {
+            align-items: flex-end;
+            aspect-ratio: 2 / 3;
+            background: #653840;
+            display: flex;
+            padding: 15px;
+            position: relative;
+        }
+        .poster-art { height: 100%; inset: 0; object-fit: cover; position: absolute; width: 100%; }
+        .poster.blue { background: #205466; }
+        .poster.red { background: #8d302b; }
+        .poster.purple { background: #393b70; }
+        .card-body { padding: 13px; }
+        .card-title { background: none; border: 0; color: white; cursor: pointer; font-size: 15px; font-weight: 700; padding: 0; text-align: left; }
+        .card-title:hover { text-decoration: underline; }
+        .card-meta { color: var(--muted); font-size: 12px; margin-top: 7px; }
+        .tag { border: 1px solid #555; border-radius: 3px; color: #ddd; display: inline-block; font-size: 10px; margin: 9px 5px 0 0; padding: 4px 6px; }
+        .seen { color: #46d369; }
+
+        .form-card, .detail-card, .confirm-card, .admin-card {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 8px;
+            box-shadow: 0 12px 32px #0004;
+            max-width: 760px;
+            padding: clamp(20px, 4vw, 34px);
+        }
+        .form-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .field { display: flex; flex-direction: column; gap: 7px; }
+        .field.full { grid-column: 1 / -1; }
+        label { color: #ddd; font-size: 13px; font-weight: 700; }
+        input, select {
+            background: #101010;
+            border: 1px solid #4a4a4a;
+            border-radius: 4px;
+            color: white;
+            font: inherit;
+            min-height: 42px;
+            padding: 9px 11px;
+            width: 100%;
+        }
+        input[type="file"] { border-style: dashed; padding: 8px; }
+        .check-row { align-items: center; display: flex; flex-direction: row; gap: 10px; min-height: 42px; }
+        .check-row input { accent-color: var(--red); min-height: auto; width: auto; }
+        .form-actions { border-top: 1px solid #333; margin-top: 22px; padding-top: 15px; }
+
+        .detail-layout { align-items: start; display: grid; gap: 28px; grid-template-columns: minmax(180px, 290px) 1fr; }
+        .detail-poster {
+            aspect-ratio: 2 / 3;
+            background: #653840;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        .detail-poster img { height: 100%; object-fit: cover; width: 100%; }
+        .detail-data { color: #ddd; }
+        .detail-data p { border-bottom: 1px solid #333; padding: 0 0 12px; }
+        .detail-data strong { color: #999; display: inline-block; min-width: 85px; }
+
+        .confirm-icon { color: var(--red); font-size: 38px; }
+        footer { border-top: 1px solid #272727; color: #777; font-size: 12px; padding: 22px 5vw; text-align: center; }
+        .preview-note { color: #8d8d8d; font-size: 11px; margin-top: 25px; }
+
+        @media (max-width: 620px) {
+            header { align-items: flex-start; flex-direction: column; gap: 10px; }
+            nav { gap: 15px; }
+            nav button { font-size: 12px; }
+            main { padding-top: 28px; }
+            .grid { gap: 11px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .card-body { padding: 9px; }
+            .form-grid, .detail-layout { grid-template-columns: 1fr; }
+            .detail-poster { max-width: 250px; }
+            .hero { min-height: 260px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">FILMOTECA</div>
+        <nav aria-label="Navegação da prévia">
+            <button class="active" data-screen="home">Início</button>
+            <button data-screen="movies">Meus Filmes</button>
+            <button data-screen="new">＋ Novo filme</button>
+            <button data-screen="admin">Admin</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="screen active" id="home">
+            <div class="hero">
+                <div class="hero-copy">
+                    <div class="kicker">Sua coleção, em destaque</div>
+                    <h1>Bem-vindo ao seu catálogo de filmes!</h1>
+                    <p class="lead">Guarde os filmes que você já assistiu e os que ainda quer assistir.</p>
+                    <button class="button primary" data-go="movies">Ver meus filmes</button>
+                    <button class="button quiet" data-go="new">＋ Novo filme</button>
+                </div>
+            </div>
+            <p class="preview-note">Prévia visual: a navegação demonstra as telas existentes; os dados são exemplos e não são salvos.</p>
+        </section>
+
+        <section class="screen" id="movies">
+            <div class="kicker">Sua coleção</div>
+            <div class="section-head"><h1>Meus Filmes</h1><span>4 títulos</span></div>
+            <button class="button primary" data-go="new">＋ Novo filme</button>
+            <div class="grid" style="margin-top: 20px">
+                <article class="card">
+                    <div class="poster"><img class="poster-art" src="preview-noite.svg" alt=""></div>
+                    <div class="card-body">
+                        <button class="card-title" data-go="detail">Noite de Verão</button>
+                        <div class="card-meta">Direção: Ana Costa · 2024</div>
+                        <span class="tag">Drama</span><span class="tag seen">Já assisti ✓</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="poster blue"><img class="poster-art" src="preview-azul.svg" alt=""></div>
+                    <div class="card-body">
+                        <button class="card-title" data-go="detail">Além do Azul</button>
+                        <div class="card-meta">Direção: Bruno Lima · 2023</div>
+                        <span class="tag">Ficção científica</span><span class="tag">Quero assistir</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="poster red"><img class="poster-art" src="preview-chamada.svg" alt=""></div>
+                    <div class="card-body">
+                        <button class="card-title" data-go="detail">Última Chamada</button>
+                        <div class="card-meta">Direção: Carla Souza · 2022</div>
+                        <span class="tag">Suspense</span><span class="tag seen">Já assisti ✓</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="poster purple"><img class="poster-art" src="preview-outro-lado.svg" alt=""></div>
+                    <div class="card-body">
+                        <button class="card-title" data-go="detail">O Outro Lado</button>
+                        <div class="card-meta">Direção: Diego Alves · 2025</div>
+                        <span class="tag">Aventura</span><span class="tag">Quero assistir</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="screen" id="new">
+            <div class="kicker">Adicionar à coleção</div>
+            <h1>Novo filme</h1>
+            <div class="form-card">
+                <div class="form-grid">
+                    <div class="field full"><label for="new-title">Título</label><input id="new-title" placeholder="Nome do filme"></div>
+                    <div class="field"><label for="new-director">Diretor</label><input id="new-director" placeholder="Nome do diretor"></div>
+                    <div class="field"><label for="new-year">Ano</label><input id="new-year" type="number" placeholder="2025"></div>
+                    <div class="field"><label for="new-genre">Gênero</label><select id="new-genre"><option>Selecione um gênero</option><option>Drama</option><option>Aventura</option><option>Comédia</option><option>Suspense</option></select></div>
+                    <div class="field"><label>Assistido</label><label class="check-row"><input type="checkbox"> Já assisti</label></div>
+                    <div class="field full"><label for="new-photo">Foto do filme</label><input id="new-photo" type="file" accept="image/*"><span class="muted">Anexe uma imagem para a capa.</span></div>
+                </div>
+                <div class="form-actions"><button class="button primary" data-go="movies">Salvar</button><button class="button quiet" data-go="movies">Voltar</button></div>
+            </div>
+        </section>
+
+        <section class="screen" id="edit">
+            <div class="kicker">Manter coleção atualizada</div>
+            <h1>Editar filme</h1>
+            <div class="form-card">
+                <div class="form-grid">
+                    <div class="field full"><label for="edit-title">Título</label><input id="edit-title" value="Noite de Verão"></div>
+                    <div class="field"><label for="edit-director">Diretor</label><input id="edit-director" value="Ana Costa"></div>
+                    <div class="field"><label for="edit-year">Ano</label><input id="edit-year" type="number" value="2024"></div>
+                    <div class="field"><label for="edit-genre">Gênero</label><select id="edit-genre"><option>Drama</option><option>Aventura</option><option>Comédia</option><option>Suspense</option></select></div>
+                    <div class="field"><label>Assistido</label><label class="check-row"><input type="checkbox" checked> Já assisti</label></div>
+                    <div class="field full"><label for="edit-photo">Alterar foto do filme</label><input id="edit-photo" type="file" accept="image/*"><span class="muted">Nenhum arquivo escolhido — mantenha a foto atual ou selecione outra.</span></div>
+                </div>
+                <div class="form-actions"><button class="button primary" data-go="detail">Salvar alterações</button><button class="button quiet" data-go="detail">Voltar</button></div>
+            </div>
+        </section>
+
+        <section class="screen" id="detail">
+            <div class="kicker">Detalhes do filme</div>
+            <div class="detail-card">
+                <div class="detail-layout">
+                    <div class="detail-poster"><img src="preview-noite.svg" alt=""></div>
+                    <div class="detail-data">
+                        <h1>Noite de Verão</h1>
+                        <p><strong>Diretor:</strong> Ana Costa</p>
+                        <p><strong>Ano:</strong> 2024</p>
+                        <p><strong>Gênero:</strong> Drama</p>
+                        <p><strong>Status:</strong> <span class="seen">Já assisti ✓</span></p>
+                        <button class="button primary" data-go="edit">Editar</button>
+                        <button class="button danger" data-go="delete">Excluir</button>
+                        <button class="button quiet" data-go="movies">Voltar aos filmes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="delete">
+            <div class="kicker">Remover da coleção</div>
+            <h1>Excluir filme</h1>
+            <div class="confirm-card">
+                <div class="confirm-icon">!</div>
+                <h2>Tem certeza que quer excluir “Noite de Verão”?</h2>
+                <p class="muted">Esta tela representa a confirmação antes de remover um filme.</p>
+                <button class="button danger" data-go="movies">Sim, excluir</button>
+                <button class="button quiet" data-go="detail">Cancelar</button>
+            </div>
+        </section>
+
+        <section class="screen" id="admin">
+            <div class="kicker">Administração</div>
+            <h1>Admin</h1>
+            <div class="admin-card">
+                <h2>Painel administrativo</h2>
+                <p class="muted">O site original também mantém o acesso ao painel administrativo.</p>
+                <button class="button quiet" data-go="home">Voltar ao início</button>
+            </div>
+        </section>
+    </main>
+    <footer>Prévia visual com paleta escura e vermelha — demonstra as telas originais sem salvar dados.</footer>
+    <script>
+        const screens = document.querySelectorAll(".screen");
+        const navButtons = document.querySelectorAll("nav button");
+
+        function showScreen(id) {
+            screens.forEach((screen) => screen.classList.toggle("active", screen.id === id));
+            navButtons.forEach((button) => button.classList.toggle("active", button.dataset.screen === id));
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll("[data-screen], [data-go]").forEach((button) => {
+            button.addEventListener("click", () => showScreen(button.dataset.screen || button.dataset.go));
+        });
+    </script>
+</body>
+</html>

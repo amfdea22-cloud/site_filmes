@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Ilustração de um oceano azul sob a lua">
+  <rect width="400" height="600" fill="#153d55"/>
+  <circle cx="280" cy="170" r="66" fill="#91d8d1"/>
+  <path d="M0 300c63-34 119-35 184 0s144 31 216-5v305H0z" fill="#12617a"/>
+  <path d="M0 370c66-33 125-32 192 2s139 31 208-1v229H0z" fill="#0b435f"/>
+  <path d="M0 457c67-31 133-30 198 3s130 30 202-2v201H0z" fill="#092f49"/>
+  <g fill="#bce9dc">
+    <path d="M35 345h89v5H35zm188 38h112v5H223zM71 427h87v4H71zm206 43h93v5h-93zM18 520h112v4H18z"/>
+  </g>
+  <path d="M107 411h169l-22 35H133z" fill="#102c3e"/>
+  <path d="M177 347h5v64h-5z" fill="#e8e4d3"/>
+  <path d="m182 353 59 49h-59z" fill="#d5e5dd"/>
+  <path d="M157 411h42v-11h-42z" fill="#e8e4d3"/>
+  <g fill="#d4f1e8">
+    <circle cx="62" cy="98" r="3"/><circle cx="138" cy="165" r="2"/><circle cx="354" cy="87" r="3"/>
+    <circle cx="214" cy="74" r="2"/><circle cx="36" cy="208" r="2"/>
+  </g>
+</svg>

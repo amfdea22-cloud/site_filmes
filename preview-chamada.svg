@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Ilustração de telefone vermelho em uma cidade">
+  <rect width="400" height="600" fill="#632b32"/>
+  <circle cx="107" cy="159" r="71" fill="#d96b49"/>
+  <path d="M0 286h75v314H0zm89-73h82v387H89zm96 46h67v341h-67zm83-108h58v449h-58zm69 87h63v362h-63z" fill="#382630"/>
+  <g fill="#e8a36e">
+    <path d="M22 319h14v22H22zm38 0h14v22H60zm-38 48h14v22H22zm81-115h15v22h-15zm41 0h15v22h-15zm-41 48h15v22h-15zm110-10h13v22h-13zm84-97h13v22h-13zm29 47h13v22h-13z"/>
+  </g>
+  <path d="M0 485h400v115H0z" fill="#211c26"/>
+  <path d="M102 440c0-22 16-39 38-39h120c22 0 38 17 38 39v87c0 18-14 32-32 32H134c-18 0-32-14-32-32z" fill="#b83d35"/>
+  <path d="M85 435c0-18 15-33 33-33h17l23 32-30 25-18-14v43l18-14 30 25-23 32h-17c-18 0-33-15-33-33z" fill="#e45b43"/>
+  <path d="M315 435c0-18-15-33-33-33h-17l-23 32 30 25 18-14v43l-18-14-30 25 23 32h17c18 0 33-15 33-33z" fill="#e45b43"/>
+  <circle cx="198" cy="483" r="22" fill="#64272d"/>
+  <g fill="#e8c19a">
+    <circle cx="43" cy="76" r="3"/><circle cx="233" cy="102" r="2"/><circle cx="352" cy="176" r="3"/>
+    <circle cx="321" cy="71" r="2"/><circle cx="52" cy="218" r="2"/>
+  </g>
+</svg>

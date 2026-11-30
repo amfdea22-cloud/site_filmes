@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prévia — Minha Filmoteca</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #101010;
+            color: #f5f5f5;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #1d1d1d 0, #101010 34rem);
+            min-height: 100vh;
+        }
+
+        header {
+            align-items: center;
+            background: rgba(12, 12, 12, .94);
+            display: flex;
+            gap: 34px;
+            padding: 18px max(5vw, 24px);
+        }
+
+        .brand {
+            color: #e50914;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        nav { display: flex; gap: 22px; color: #ddd; font-size: 14px; }
+        .nav-active { color: white; font-weight: 700; }
+
+        main { margin: 0 auto; max-width: 1280px; padding: 48px 5vw 70px; }
+
+        .eyebrow {
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: clamp(32px, 5vw, 52px); margin: 8px 0 10px; }
+        .intro { color: #bdbdbd; margin: 0 0 26px; }
+
+        .actions { display: flex; gap: 12px; margin-bottom: 42px; }
+        .button {
+            border: 0;
+            border-radius: 4px;
+            cursor: default;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 19px;
+        }
+
+        .primary { background: #e50914; color: white; }
+        .secondary { background: #333; color: white; }
+
+        .section-title {
+            align-items: baseline;
+            display: flex;
+            gap: 12px;
+            margin: 0 0 16px;
+        }
+
+        .section-title h2 { font-size: 21px; margin: 0; }
+        .section-title span { color: #aaa; font-size: 13px; }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        }
+
+        .card {
+            background: #1d1d1d;
+            border-radius: 6px;
+            box-shadow: 0 8px 22px #0005;
+            overflow: hidden;
+            transition: transform .18s ease;
+        }
+
+        .card:hover { transform: scale(1.025); }
+
+        .poster {
+            align-items: flex-end;
+            aspect-ratio: 2 / 3;
+            background: linear-gradient(155deg, #d29d5b, #5c2832 50%, #181324);
+            display: flex;
+            overflow: hidden;
+            padding: 16px;
+            position: relative;
+        }
+
+        .poster::before {
+            background: radial-gradient(ellipse at 50% 35%, #f8d59a99, transparent 37%);
+            content: "";
+            inset: 0;
+            position: absolute;
+        }
+
+        .poster-two { background: linear-gradient(145deg, #164d62, #101b36 57%, #090b18); }
+        .poster-two::before { background: radial-gradient(ellipse at 70% 33%, #66d0cd88, transparent 36%); }
+        .poster-three { background: linear-gradient(150deg, #b6332e, #411b24 55%, #151014); }
+        .poster-three::before { background: radial-gradient(ellipse at 40% 32%, #ffab6177, transparent 35%); }
+        .poster-four { background: linear-gradient(145deg, #273c73, #17162e 55%, #0c0b12); }
+        .poster-four::before { background: radial-gradient(ellipse at 60% 30%, #9da9ff88, transparent 36%); }
+
+        .poster-title {
+            color: #fff;
+            font-size: clamp(23px, 3vw, 34px);
+            font-weight: 900;
+            line-height: .96;
+            position: relative;
+            text-shadow: 0 2px 8px #000;
+            text-transform: uppercase;
+        }
+
+        .card-info { padding: 13px 14px 15px; }
+        .card-info h3 { font-size: 15px; margin: 0 0 7px; }
+        .meta { color: #aaa; font-size: 12px; }
+
+        .tag {
+            border: 1px solid #555;
+            border-radius: 3px;
+            color: #ddd;
+            display: inline-block;
+            font-size: 10px;
+            margin-top: 10px;
+            padding: 4px 6px;
+        }
+
+        .watched { color: #46d369; }
+        footer { color: #777; font-size: 12px; padding: 36px 5vw; text-align: center; }
+
+        @media (max-width: 580px) {
+            header { flex-wrap: wrap; gap: 14px; }
+            nav { gap: 14px; }
+            main { padding-top: 34px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .card-info { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">MINHA FILMOTECA</div>
+        <nav><span class="nav-active">Início</span><span>Meus filmes</span></nav>
+    </header>
+    <main>
+        <div class="eyebrow">Sua coleção, do seu jeito</div>
+        <h1>Filmes para lembrar.</h1>
+        <p class="intro">Organize os filmes que você ama — e descubra o próximo da lista.</p>
+        <div class="actions">
+            <button class="button primary">＋ Adicionar filme</button>
+            <button class="button secondary">Minha coleção</button>
+        </div>
+        <div class="section-title">
+            <h2>Minha coleção</h2><span>4 títulos</span>
+        </div>
+        <section class="grid">
+            <article class="card">
+                <div class="poster"><div class="poster-title">Noite<br>de verão</div></div>
+                <div class="card-info"><h3>Noite de Verão</h3><div class="meta">Drama · 2024</div><span class="tag watched">Já assisti ✓</span></div>
+            </article>
+            <article class="card">
+                <div class="poster poster-two"><div class="poster-title">Além<br>do azul</div></div>
+                <div class="card-info"><h3>Além do Azul</h3><div class="meta">Ficção científica · 2023</div><span class="tag">Quero assistir</span></div>
+            </article>
+            <article class="card">
+                <div class="poster poster-three"><div class="poster-title">Última<br>chamada</div></div>
+                <div class="card-info"><h3>Última Chamada</h3><div class="meta">Suspense · 2022</div><span class="tag watched">Já assisti ✓</span></div>
+            </article>
+            <article class="card">
+                <div class="poster poster-four"><div class="poster-title">O outro<br>lado</div></div>
+                <div class="card-info"><h3>O Outro Lado</h3><div class="meta">Aventura · 2025</div><span class="tag">Quero assistir</span></div>
+            </article>
+        </section>
+    </main>
+    <footer>Prévia visual — paleta escura com vermelho inspirado no streaming, sem alterar o site.</footer>
+</body>
+</html>

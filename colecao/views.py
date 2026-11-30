@@ -10,7 +10,7 @@ def filmes(request):
 
 def novo_filme(request):
     if request.method == "POST":
-        form = FilmeForm(request.POST)
+        form = FilmeForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect("/filmes/")
@@ -27,7 +27,7 @@ def detalhe_filme(request, id):
 def editar_filme(request, id):
     item = get_object_or_404(Filme, id=id)
     if request.method == "POST":
-        form = FilmeForm(request.POST, instance=item)
+        form = FilmeForm(request.POST, request.FILES, instance=item)
         if form.is_valid():
             form.save()
             return redirect("/filmes/")

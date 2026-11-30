@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Ilustração de cidade ao entardecer">
+  <rect width="400" height="600" fill="#57323b"/>
+  <circle cx="284" cy="170" r="72" fill="#e8bd78"/>
+  <path d="M0 290 68 232l51 48 69-100 85 94 49-46 78 73v299H0z" fill="#382737"/>
+  <path d="M0 385h400v215H0z" fill="#20202b"/>
+  <path d="M27 370h83v230H27zm105-52h70v282h-70zm90 70h58v212h-58zm78-47h74v259h-74z" fill="#161922"/>
+  <g fill="#e8bd78">
+    <path d="M42 395h15v23H42zm38 0h15v23H80zm-38 48h15v23H42zm105-89h14v22h-14zm37 0h14v22h-14zm-37 47h14v22h-14zm91 60h13v22h-13zm84-78h14v22h-14zm35 0h14v22h-14zm-35 45h14v22h-14z"/>
+  </g>
+  <path d="M0 525c78-30 123-27 192 0s132 24 208-4v79H0z" fill="#151720"/>
+  <g fill="#f3d9a1">
+    <circle cx="63" cy="93" r="3"/><circle cx="131" cy="161" r="2"/><circle cx="355" cy="76" r="3"/>
+    <circle cx="211" cy="79" r="2"/><circle cx="31" cy="188" r="2"/>
+  </g>
+</svg>

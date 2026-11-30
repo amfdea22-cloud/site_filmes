@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <div class="destaque">
-    <h1>Bem-vindo à Minha Coleção!</h1>
-    <p>Um site feito com Django para guardar os filmes que eu já assisti e os que quero assistir.</p>
-    <a class="botao" href="/filmes/">Ver meus filmes</a>
+    <div class="destaque-conteudo">
+        <p class="chamada">Sua coleção, em destaque</p>
+        <h1>Bem-vindo à Filmoteca!</h1>
+        <p class="texto-destaque">Guarde os filmes que você já assistiu e os que ainda quer assistir.</p>
+        <a class="botao" href="/filmes/">Ver meus filmes</a>
+        <a class="botao botao-cinza" href="/filmes/novo/">+ Novo filme</a>
+    </div>
 </div>
 {% endblock %}
